@@ -10,7 +10,7 @@
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 
-#define ADC_PIN 1   // GPIO1
+#define ADC_PIN 1
 
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
@@ -45,7 +45,7 @@ for (int i = 0; i < 10; i++) {
 }
 
 raw /= 10;
- // Convert to voltage (ESP32-C3 is 12-bit → 0–4095)
+
 float voltage = raw * (3.3 / 4095.0);
 
 float Rfixed = 83100;
@@ -53,9 +53,9 @@ float Vcc = 3.3;
 
 float Rtherm = Rfixed * voltage / (Vcc - voltage);
 
-float beta = 3950.0;      // common guess
-float R0 = 100000;      // 100k at 25C
-float T0 = 298.15;        // 25C in Kelvin
+float beta = 3950.0;
+float R0 = 100000;      
+float T0 = 298.15;      
 
 float tempK = 1.0 / ((1.0 / T0) + (1.0 / beta) * log(Rtherm / R0));
 float tempC = tempK - 273.15;
@@ -76,8 +76,6 @@ float tempC = tempK - 273.15;
   display.clearDisplay();
   display.setTextColor(SSD1306_WHITE);
   display.setTextSize(1);
-
-  // center at your discovered point
   drawCenteredText(buffer, 60, 40);
   drawCenteredText(buffer2, 60, 50);
 
